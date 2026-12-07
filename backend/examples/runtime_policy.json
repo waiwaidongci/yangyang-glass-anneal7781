@@ -1,0 +1,60 @@
+{
+  "primary": {
+    "id": "runtime-D-E11-G24",
+    "root": {
+      "test": {
+        "indicator": "early_c_per_min",
+        "line": 11.0,
+        "cross": "ge",
+        "probe": "P-E1"
+      },
+      "cross": {
+        "test": {
+          "indicator": "edge_core_gap_c",
+          "line": 24.0,
+          "cross": "ge",
+          "probe": "P-G1"
+        },
+        "cross": {
+          "leaf": "D-E-cross-G-cross"
+        },
+        "clear": {
+          "leaf": "D-E-cross-G-clear"
+        }
+      },
+      "clear": {
+        "leaf": "D-E-clear"
+      }
+    }
+  },
+  "alternatives": [
+    {
+      "id": "runtime-D2-E11-L12",
+      "root": {
+        "test": {
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross": "ge",
+          "probe": "P-E1"
+        },
+        "cross": {
+          "test": {
+            "indicator": "late_c_per_min",
+            "line": 12.0,
+            "cross": "ge",
+            "probe": "P-L1"
+          },
+          "cross": {
+            "leaf": "D2-E-cross-L-cross"
+          },
+          "clear": {
+            "leaf": "D2-E-cross-L-clear"
+          }
+        },
+        "clear": {
+          "leaf": "D2-E-clear"
+        }
+      }
+    }
+  ]
+}

@@ -69,6 +69,15 @@ curl --fail http://127.0.0.1:18264/api/auth/login \
 
 批准后可从 `GET /api/runs/{id}/release/pattern-catalog` 获取群组与异常分数目录。下游可按 `mode=all|routine|review` 筛选，并以 `limit` 和 `offset` 分页。每次分页都返回发布批次 SHA-256。
 
+## 白班快筛规则引擎
+
+`backend/src/domain/screening.py` 是用获批炉次教白班快筛的纯标准库规则引擎，把“每炉最多点测两次、按斜率/温差过线分支、末端无原批或含复测就全检、原批至少快放一炉才开筛、按原批回放做‘一项能省且另一项不增’的走法交换、探头停用沿已测分支用剩余次数重算、点测与停用按确认先后排序并凭筛查单回读实测路径”全部落成确定性计算。
+
+- 规则映射、数据契约、交换搜索与重算语义见 [`backend/SCREENING.md`](backend/SCREENING.md)。
+- 可运行示例（8 炉教学样本 + 8 张筛查单）：`cd backend && python3 src/domain/screening.py run --scenario examples/screening_case.json`。
+- 规格测试：`cd backend && python3 -m pytest tests/ -q`（36 条）。
+- HTTP 入口：`POST /api/screening/teach` 与 `POST /api/screening/resolve-sheets`（analyst 令牌）。
+
 ## 观测与算法
 
 每行均需提供批次内唯一的 `id`。范围、参数默认值和错误由 `/api/workflow` 与 API 共同约束。

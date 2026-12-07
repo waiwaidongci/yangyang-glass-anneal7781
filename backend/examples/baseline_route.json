@@ -1,0 +1,39 @@
+{
+  "id": "baseline-B-full-E8-G15",
+  "root": {
+    "test": {
+      "indicator": "early_c_per_min",
+      "line": 8.0,
+      "cross": "ge",
+      "probe": "P-E1"
+    },
+    "cross": {
+      "test": {
+        "indicator": "edge_core_gap_c",
+        "line": 15.0,
+        "cross": "ge",
+        "probe": "P-G1"
+      },
+      "cross": {
+        "leaf": "E-cross-G-cross"
+      },
+      "clear": {
+        "leaf": "E-cross-G-clear"
+      }
+    },
+    "clear": {
+      "test": {
+        "indicator": "edge_core_gap_c",
+        "line": 15.0,
+        "cross": "ge",
+        "probe": "P-G1"
+      },
+      "cross": {
+        "leaf": "E-clear-G-cross"
+      },
+      "clear": {
+        "leaf": "E-clear-G-clear"
+      }
+    }
+  }
+}

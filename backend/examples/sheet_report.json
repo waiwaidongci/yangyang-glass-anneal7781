@@ -1,0 +1,973 @@
+{
+  "rule_version": "bingwu-day-shift-screen-1",
+  "aggregate": {
+    "sheets": 8,
+    "quick_release": 4,
+    "full_inspection": 4,
+    "unclear": 3,
+    "resolved_via_recompute": 1,
+    "spot_tests_used": 12
+  },
+  "reports": [
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S1-normal-release",
+      "furnace_id": "F-N1",
+      "batch_id": "L42-YUANPI",
+      "budget": 2,
+      "final_decision": "quick_release",
+      "outcome": "resolved",
+      "reason_codes": [
+        "normal_path_quick_release"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 11.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1"
+        },
+        {
+          "step": 2,
+          "node_path": "root.cross",
+          "indicator": "edge_core_gap_c",
+          "line": 24.0,
+          "cross_op": "ge",
+          "probe": "P-G1",
+          "value": 6.0,
+          "crossed": false,
+          "branch": "clear",
+          "confirmed_at": "2026-12-07T08:32:00+08:00",
+          "probe_id": "P-G1"
+        }
+      ],
+      "readback_route_id": "runtime-D-E11-G24",
+      "readback_leaf_id": "cross.clear",
+      "tests_used": 2,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "order": 1,
+          "kind": "measure",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:32:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        },
+        {
+          "order_index": 1,
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:32:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [],
+      "ordering": {
+        "concurrent_ambiguous": false
+      },
+      "recompute": null,
+      "leaf_support": {
+        "decision": "quick_release",
+        "reason": "clean_original_support",
+        "n_original": 1,
+        "n_retest": 0,
+        "original_ids": [
+          "O6"
+        ],
+        "retest_ids": []
+      }
+    },
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S2-probe-down-recompute-via-late",
+      "furnace_id": "F-B2",
+      "batch_id": "L42-YUANPI",
+      "budget": 2,
+      "final_decision": "quick_release",
+      "outcome": "resolved_via_recompute",
+      "reason_codes": [
+        "recomputed_continuation_quick_release"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 11.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1"
+        },
+        {
+          "step": 2,
+          "node_path": "root.cross",
+          "indicator": "late_c_per_min",
+          "line": 12.0,
+          "cross_op": "ge",
+          "probe": "P-L1",
+          "value": 4.0,
+          "crossed": false,
+          "branch": "clear",
+          "confirmed_at": "2026-12-07T08:33:05+08:00",
+          "probe_id": "P-L1"
+        }
+      ],
+      "readback_route_id": "runtime-D2-E11-L12",
+      "readback_leaf_id": "cross.clear",
+      "tests_used": 2,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "order": 1,
+          "kind": "deactivate",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:31:40+08:00",
+          "probe_id": "P-G1",
+          "indicator": null,
+          "value": null
+        },
+        {
+          "order": 2,
+          "kind": "measure",
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:33:05+08:00",
+          "probe_id": "P-L1",
+          "indicator": "late_c_per_min",
+          "value": 4.0
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        },
+        {
+          "order_index": 2,
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:33:05+08:00",
+          "probe_id": "P-L1",
+          "indicator": "late_c_per_min",
+          "value": 4.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [],
+      "ordering": {
+        "concurrent_ambiguous": false
+      },
+      "recompute": {
+        "trigger": "blocked_step",
+        "blocked_node_path": "root.cross",
+        "blocked_test": {
+          "indicator": "edge_core_gap_c",
+          "line": 24.0,
+          "cross": "ge",
+          "probe": "P-G1"
+        },
+        "cause": "probe_unavailable",
+        "prefix": [
+          {
+            "step": 1,
+            "node_path": "root",
+            "indicator": "early_c_per_min",
+            "line": 11.0,
+            "cross_op": "ge",
+            "probe": "P-E1",
+            "value": 11.0,
+            "crossed": true,
+            "branch": "cross",
+            "confirmed_at": "2026-12-07T08:31:00+08:00",
+            "probe_id": "P-E1"
+          }
+        ],
+        "prefix_signature": [
+          [
+            "early_c_per_min",
+            "cross"
+          ]
+        ],
+        "remaining_attempts": 1,
+        "candidates_checked": [
+          {
+            "route_id": "runtime-D-E11-G24",
+            "order": 0,
+            "status": "blocked",
+            "tests_used": 1,
+            "leaf_id": null,
+            "decision": null
+          },
+          {
+            "route_id": "runtime-D2-E11-L12",
+            "order": 1,
+            "status": "completed",
+            "tests_used": 2,
+            "leaf_id": "cross.clear",
+            "decision": "quick_release"
+          }
+        ],
+        "feasible_routes": [
+          {
+            "route_id": "runtime-D2-E11-L12",
+            "decision": "quick_release",
+            "tests_used": 2,
+            "path": [
+              {
+                "step": 1,
+                "node_path": "root",
+                "indicator": "early_c_per_min",
+                "line": 11.0,
+                "cross_op": "ge",
+                "probe": "P-E1",
+                "value": 11.0,
+                "crossed": true,
+                "branch": "cross",
+                "confirmed_at": "2026-12-07T08:31:00+08:00",
+                "probe_id": "P-E1"
+              },
+              {
+                "step": 2,
+                "node_path": "root.cross",
+                "indicator": "late_c_per_min",
+                "line": 12.0,
+                "cross_op": "ge",
+                "probe": "P-L1",
+                "value": 4.0,
+                "crossed": false,
+                "branch": "clear",
+                "confirmed_at": "2026-12-07T08:33:05+08:00",
+                "probe_id": "P-L1"
+              }
+            ]
+          }
+        ],
+        "chosen_route_id": "runtime-D2-E11-L12",
+        "conflicting_decisions": [
+          "quick_release"
+        ]
+      },
+      "leaf_support": {
+        "decision": "quick_release",
+        "reason": "clean_original_support",
+        "n_original": 1,
+        "n_retest": 0,
+        "original_ids": [
+          "O6"
+        ],
+        "retest_ids": []
+      }
+    },
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S3-probe-down-no-continuation",
+      "furnace_id": "F-B3",
+      "batch_id": "L42-YUANPI",
+      "budget": 2,
+      "final_decision": "full_inspection",
+      "outcome": "unclear",
+      "reason_codes": [
+        "blocked_step_no_feasible_continuation",
+        "probe_unavailable"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 11.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:35:00+08:00",
+          "probe_id": "P-E1"
+        }
+      ],
+      "readback_route_id": null,
+      "readback_leaf_id": null,
+      "tests_used": 1,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:35:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "order": 1,
+          "kind": "deactivate",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:35:40+08:00",
+          "probe_id": "P-G1",
+          "indicator": null,
+          "value": null
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:35:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [],
+      "ordering": {
+        "concurrent_ambiguous": false
+      },
+      "recompute": {
+        "trigger": "blocked_step",
+        "blocked_node_path": "root.cross",
+        "blocked_test": {
+          "indicator": "edge_core_gap_c",
+          "line": 24.0,
+          "cross": "ge",
+          "probe": "P-G1"
+        },
+        "cause": "probe_unavailable",
+        "prefix": [
+          {
+            "step": 1,
+            "node_path": "root",
+            "indicator": "early_c_per_min",
+            "line": 11.0,
+            "cross_op": "ge",
+            "probe": "P-E1",
+            "value": 11.0,
+            "crossed": true,
+            "branch": "cross",
+            "confirmed_at": "2026-12-07T08:35:00+08:00",
+            "probe_id": "P-E1"
+          }
+        ],
+        "prefix_signature": [
+          [
+            "early_c_per_min",
+            "cross"
+          ]
+        ],
+        "remaining_attempts": 1,
+        "candidates_checked": [
+          {
+            "route_id": "runtime-D-E11-G24",
+            "order": 0,
+            "status": "blocked",
+            "tests_used": 1,
+            "leaf_id": null,
+            "decision": null
+          }
+        ],
+        "feasible_routes": [],
+        "chosen_route_id": null,
+        "conflicting_decisions": []
+      },
+      "leaf_support": null
+    },
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S4-concurrent-ambiguous-order",
+      "furnace_id": "F-C4",
+      "batch_id": "L42-YUANPI",
+      "budget": 2,
+      "final_decision": "full_inspection",
+      "outcome": "unclear",
+      "reason_codes": [
+        "concurrent_confirmation_order_unclear"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 11.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:39:00+08:00",
+          "probe_id": "P-E1"
+        }
+      ],
+      "readback_route_id": null,
+      "readback_leaf_id": null,
+      "tests_used": 1,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:39:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "order": 1,
+          "kind": "measure",
+          "seq": null,
+          "confirmed_at": "2026-12-07T08:40:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        },
+        {
+          "order": 2,
+          "kind": "deactivate",
+          "seq": null,
+          "confirmed_at": "2026-12-07T08:40:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": null,
+          "value": null
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:39:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [
+        {
+          "order_index": 1,
+          "seq": null,
+          "confirmed_at": "2026-12-07T08:40:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0,
+          "valid": false,
+          "status": "ambiguous",
+          "note": "measure_and_deactivation_concurrent_without_confirmation_order",
+          "deactivation_at": "2026-12-07T08:40:00+08:00"
+        }
+      ],
+      "ordering": {
+        "concurrent_ambiguous": true
+      },
+      "recompute": {
+        "trigger": "concurrent_order_ambiguous",
+        "block": {
+          "node_path": "root.cross",
+          "test": {
+            "indicator": "edge_core_gap_c",
+            "line": 24.0,
+            "cross": "ge",
+            "probe": "P-G1"
+          },
+          "reason": "probe_unavailable",
+          "remaining_attempts": 1
+        },
+        "prefix": [
+          {
+            "step": 1,
+            "node_path": "root",
+            "indicator": "early_c_per_min",
+            "line": 11.0,
+            "cross_op": "ge",
+            "probe": "P-E1",
+            "value": 11.0,
+            "crossed": true,
+            "branch": "cross",
+            "confirmed_at": "2026-12-07T08:39:00+08:00",
+            "probe_id": "P-E1"
+          }
+        ]
+      },
+      "leaf_support": null
+    },
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S5-concurrent-measure-confirmed-first",
+      "furnace_id": "F-C5",
+      "batch_id": "L42-YUANPI",
+      "budget": 2,
+      "final_decision": "quick_release",
+      "outcome": "resolved",
+      "reason_codes": [
+        "normal_path_quick_release"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 11.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:41:00+08:00",
+          "probe_id": "P-E1"
+        },
+        {
+          "step": 2,
+          "node_path": "root.cross",
+          "indicator": "edge_core_gap_c",
+          "line": 24.0,
+          "cross_op": "ge",
+          "probe": "P-G1",
+          "value": 6.0,
+          "crossed": false,
+          "branch": "clear",
+          "confirmed_at": "2026-12-07T08:42:00+08:00",
+          "probe_id": "P-G1"
+        }
+      ],
+      "readback_route_id": "runtime-D-E11-G24",
+      "readback_leaf_id": "cross.clear",
+      "tests_used": 2,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:41:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "order": 1,
+          "kind": "measure",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:42:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        },
+        {
+          "order": 2,
+          "kind": "deactivate",
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:42:30+08:00",
+          "probe_id": "P-G1",
+          "indicator": null,
+          "value": null
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:41:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        },
+        {
+          "order_index": 1,
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:42:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [],
+      "ordering": {
+        "concurrent_ambiguous": false
+      },
+      "recompute": null,
+      "leaf_support": {
+        "decision": "quick_release",
+        "reason": "clean_original_support",
+        "n_original": 1,
+        "n_retest": 0,
+        "original_ids": [
+          "O6"
+        ],
+        "retest_ids": []
+      }
+    },
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S6-deactivation-first-late-reading-void",
+      "furnace_id": "F-C6",
+      "batch_id": "L42-YUANPI",
+      "budget": 2,
+      "final_decision": "full_inspection",
+      "outcome": "unclear",
+      "reason_codes": [
+        "blocked_step_no_feasible_continuation",
+        "probe_unavailable"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 11.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:43:00+08:00",
+          "probe_id": "P-E1"
+        }
+      ],
+      "readback_route_id": null,
+      "readback_leaf_id": null,
+      "tests_used": 1,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:43:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "order": 1,
+          "kind": "deactivate",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:43:40+08:00",
+          "probe_id": "P-G1",
+          "indicator": null,
+          "value": null
+        },
+        {
+          "order": 2,
+          "kind": "measure",
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:44:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:43:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [
+        {
+          "order_index": 2,
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:44:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0,
+          "valid": false,
+          "status": "void",
+          "note": "probe_deactivated_before_measurement_confirmed",
+          "deactivation_at": "2026-12-07T08:43:40+08:00"
+        }
+      ],
+      "ordering": {
+        "concurrent_ambiguous": false
+      },
+      "recompute": {
+        "trigger": "blocked_step",
+        "blocked_node_path": "root.cross",
+        "blocked_test": {
+          "indicator": "edge_core_gap_c",
+          "line": 24.0,
+          "cross": "ge",
+          "probe": "P-G1"
+        },
+        "cause": "probe_unavailable",
+        "prefix": [
+          {
+            "step": 1,
+            "node_path": "root",
+            "indicator": "early_c_per_min",
+            "line": 11.0,
+            "cross_op": "ge",
+            "probe": "P-E1",
+            "value": 11.0,
+            "crossed": true,
+            "branch": "cross",
+            "confirmed_at": "2026-12-07T08:43:00+08:00",
+            "probe_id": "P-E1"
+          }
+        ],
+        "prefix_signature": [
+          [
+            "early_c_per_min",
+            "cross"
+          ]
+        ],
+        "remaining_attempts": 1,
+        "candidates_checked": [
+          {
+            "route_id": "runtime-D-E11-G24",
+            "order": 0,
+            "status": "blocked",
+            "tests_used": 1,
+            "leaf_id": null,
+            "decision": null
+          }
+        ],
+        "feasible_routes": [],
+        "chosen_route_id": null,
+        "conflicting_decisions": []
+      },
+      "leaf_support": null
+    },
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S7-retest-supported-leaf-full-inspection",
+      "furnace_id": "F-R7",
+      "batch_id": "L42-FUCE",
+      "budget": 2,
+      "final_decision": "full_inspection",
+      "outcome": "resolved",
+      "reason_codes": [
+        "retest_only_support"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 11.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:45:00+08:00",
+          "probe_id": "P-E1"
+        },
+        {
+          "step": 2,
+          "node_path": "root.cross",
+          "indicator": "edge_core_gap_c",
+          "line": 24.0,
+          "cross_op": "ge",
+          "probe": "P-G1",
+          "value": 24.0,
+          "crossed": true,
+          "branch": "cross",
+          "confirmed_at": "2026-12-07T08:46:00+08:00",
+          "probe_id": "P-G1"
+        }
+      ],
+      "readback_route_id": "runtime-D-E11-G24",
+      "readback_leaf_id": "cross.cross",
+      "tests_used": 2,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:45:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "order": 1,
+          "kind": "measure",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:46:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 24.0
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:45:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        },
+        {
+          "order_index": 1,
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:46:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 24.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [],
+      "ordering": {
+        "concurrent_ambiguous": false
+      },
+      "recompute": null,
+      "leaf_support": {
+        "decision": "full_inspection",
+        "reason": "retest_only_support",
+        "n_original": 0,
+        "n_retest": 2,
+        "original_ids": [],
+        "retest_ids": [
+          "R1",
+          "R2"
+        ]
+      }
+    },
+    {
+      "rule_version": "bingwu-day-shift-screen-1",
+      "sheet_id": "S8-one-test-clean-leaf-release",
+      "furnace_id": "F-O8",
+      "batch_id": "L42-YUANPI",
+      "budget": 2,
+      "final_decision": "quick_release",
+      "outcome": "resolved",
+      "reason_codes": [
+        "normal_path_quick_release"
+      ],
+      "readback_path": [
+        {
+          "step": 1,
+          "node_path": "root",
+          "indicator": "early_c_per_min",
+          "line": 11.0,
+          "cross_op": "ge",
+          "probe": "P-E1",
+          "value": 4.0,
+          "crossed": false,
+          "branch": "clear",
+          "confirmed_at": "2026-12-07T08:47:00+08:00",
+          "probe_id": "P-E1"
+        }
+      ],
+      "readback_route_id": "runtime-D-E11-G24",
+      "readback_leaf_id": "clear",
+      "tests_used": 1,
+      "events_order": [
+        {
+          "order": 0,
+          "kind": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:47:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 4.0
+        }
+      ],
+      "valid_measures": [
+        {
+          "order_index": 0,
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:47:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 4.0,
+          "valid": true,
+          "status": "valid",
+          "note": null
+        }
+      ],
+      "voided_steps": [],
+      "ordering": {
+        "concurrent_ambiguous": false
+      },
+      "recompute": null,
+      "leaf_support": {
+        "decision": "quick_release",
+        "reason": "clean_original_support",
+        "n_original": 5,
+        "n_retest": 0,
+        "original_ids": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5"
+        ],
+        "retest_ids": []
+      }
+    }
+  ]
+}

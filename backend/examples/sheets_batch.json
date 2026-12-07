@@ -1,0 +1,363 @@
+{
+  "sheets": [
+    {
+      "sheet_id": "S1-normal-release",
+      "furnace_id": "F-N1",
+      "batch_id": "L42-YUANPI",
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        },
+        "P-L1": {
+          "indicator": "late_c_per_min",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "type": "measure",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:32:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    },
+    {
+      "sheet_id": "S2-probe-down-recompute-via-late",
+      "furnace_id": "F-B2",
+      "batch_id": "L42-YUANPI",
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        },
+        "P-L1": {
+          "indicator": "late_c_per_min",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:31:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "type": "deactivate",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:31:40+08:00",
+          "probe_id": "P-G1",
+          "reason": "calibration"
+        },
+        {
+          "type": "measure",
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:33:05+08:00",
+          "probe_id": "P-L1",
+          "indicator": "late_c_per_min",
+          "value": 4.0
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    },
+    {
+      "sheet_id": "S3-probe-down-no-continuation",
+      "furnace_id": "F-B3",
+      "batch_id": "L42-YUANPI",
+      "policy": {
+        "primary": {
+          "id": "runtime-D-E11-G24",
+          "root": {
+            "test": {
+              "indicator": "early_c_per_min",
+              "line": 11.0,
+              "cross": "ge",
+              "probe": "P-E1"
+            },
+            "cross": {
+              "test": {
+                "indicator": "edge_core_gap_c",
+                "line": 24.0,
+                "cross": "ge",
+                "probe": "P-G1"
+              },
+              "cross": {
+                "leaf": "D-E-cross-G-cross"
+              },
+              "clear": {
+                "leaf": "D-E-cross-G-clear"
+              }
+            },
+            "clear": {
+              "leaf": "D-E-clear"
+            }
+          }
+        },
+        "alternatives": []
+      },
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:35:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "type": "deactivate",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:35:40+08:00",
+          "probe_id": "P-G1",
+          "reason": "fault"
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    },
+    {
+      "sheet_id": "S4-concurrent-ambiguous-order",
+      "furnace_id": "F-C4",
+      "batch_id": "L42-YUANPI",
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:39:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "type": "measure",
+          "confirmed_at": "2026-12-07T08:40:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        },
+        {
+          "type": "deactivate",
+          "confirmed_at": "2026-12-07T08:40:00+08:00",
+          "probe_id": "P-G1",
+          "reason": "concurrent-confirm"
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    },
+    {
+      "sheet_id": "S5-concurrent-measure-confirmed-first",
+      "furnace_id": "F-C5",
+      "batch_id": "L42-YUANPI",
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:41:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "type": "measure",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:42:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        },
+        {
+          "type": "deactivate",
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:42:30+08:00",
+          "probe_id": "P-G1",
+          "reason": "after-measure"
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    },
+    {
+      "sheet_id": "S6-deactivation-first-late-reading-void",
+      "furnace_id": "F-C6",
+      "batch_id": "L42-YUANPI",
+      "policy": {
+        "primary": {
+          "id": "runtime-D-E11-G24",
+          "root": {
+            "test": {
+              "indicator": "early_c_per_min",
+              "line": 11.0,
+              "cross": "ge",
+              "probe": "P-E1"
+            },
+            "cross": {
+              "test": {
+                "indicator": "edge_core_gap_c",
+                "line": 24.0,
+                "cross": "ge",
+                "probe": "P-G1"
+              },
+              "cross": {
+                "leaf": "D-E-cross-G-cross"
+              },
+              "clear": {
+                "leaf": "D-E-cross-G-clear"
+              }
+            },
+            "clear": {
+              "leaf": "D-E-clear"
+            }
+          }
+        },
+        "alternatives": []
+      },
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:43:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "type": "deactivate",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:43:40+08:00",
+          "probe_id": "P-G1",
+          "reason": "fault"
+        },
+        {
+          "type": "measure",
+          "seq": 3,
+          "confirmed_at": "2026-12-07T08:44:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 6.0
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    },
+    {
+      "sheet_id": "S7-retest-supported-leaf-full-inspection",
+      "furnace_id": "F-R7",
+      "batch_id": "L42-FUCE",
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:45:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 11.0
+        },
+        {
+          "type": "measure",
+          "seq": 2,
+          "confirmed_at": "2026-12-07T08:46:00+08:00",
+          "probe_id": "P-G1",
+          "indicator": "edge_core_gap_c",
+          "value": 24.0
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    },
+    {
+      "sheet_id": "S8-one-test-clean-leaf-release",
+      "furnace_id": "F-O8",
+      "batch_id": "L42-YUANPI",
+      "probes": {
+        "P-E1": {
+          "indicator": "early_c_per_min",
+          "active": true
+        },
+        "P-G1": {
+          "indicator": "edge_core_gap_c",
+          "active": true
+        }
+      },
+      "events": [
+        {
+          "type": "measure",
+          "seq": 1,
+          "confirmed_at": "2026-12-07T08:47:00+08:00",
+          "probe_id": "P-E1",
+          "indicator": "early_c_per_min",
+          "value": 4.0
+        }
+      ],
+      "route_id": "runtime-D-E11-G24"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "O1",
+    "batch_id": "L42-YUANPI",
+    "kind": "original",
+    "values": {
+      "early_c_per_min": 4.0,
+      "middle_c_per_min": 7.0,
+      "late_c_per_min": 10.0,
+      "edge_core_gap_c": 6.0
+    }
+  },
+  {
+    "id": "O2",
+    "batch_id": "L42-YUANPI",
+    "kind": "original",
+    "values": {
+      "early_c_per_min": 4.0,
+      "middle_c_per_min": 7.5,
+      "late_c_per_min": 10.5,
+      "edge_core_gap_c": 7.0
+    }
+  },
+  {
+    "id": "O3",
+    "batch_id": "L42-YUANPI",
+    "kind": "original",
+    "values": {
+      "early_c_per_min": 5.0,
+      "middle_c_per_min": 8.0,
+      "late_c_per_min": 11.0,
+      "edge_core_gap_c": 6.0
+    }
+  },
+  {
+    "id": "O4",
+    "batch_id": "L42-YUANPI",
+    "kind": "original",
+    "values": {
+      "early_c_per_min": 4.0,
+      "middle_c_per_min": 8.0,
+      "late_c_per_min": 12.0,
+      "edge_core_gap_c": 24.0
+    }
+  },
+  {
+    "id": "O5",
+    "batch_id": "L42-YUANPI",
+    "kind": "original",
+    "values": {
+      "early_c_per_min": 5.0,
+      "middle_c_per_min": 8.5,
+      "late_c_per_min": 12.5,
+      "edge_core_gap_c": 25.0
+    }
+  },
+  {
+    "id": "O6",
+    "batch_id": "L42-YUANPI",
+    "kind": "original",
+    "values": {
+      "early_c_per_min": 11.0,
+      "middle_c_per_min": 6.0,
+      "late_c_per_min": 4.0,
+      "edge_core_gap_c": 6.0
+    }
+  },
+  {
+    "id": "R1",
+    "batch_id": "L42-FUCE",
+    "kind": "retest",
+    "values": {
+      "early_c_per_min": 11.0,
+      "middle_c_per_min": 12.0,
+      "late_c_per_min": 12.0,
+      "edge_core_gap_c": 24.0
+    }
+  },
+  {
+    "id": "R2",
+    "batch_id": "L42-FUCE",
+    "kind": "retest",
+    "values": {
+      "early_c_per_min": 12.0,
+      "middle_c_per_min": 13.0,
+      "late_c_per_min": 13.0,
+      "edge_core_gap_c": 25.0
+    }
+  }
+]
